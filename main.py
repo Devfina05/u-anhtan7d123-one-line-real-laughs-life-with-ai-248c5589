@@ -1,0 +1,2 @@
+import os, sys; LINE = "I asked my AI for a 5-minute recipe; it gave me a grocery list, a backup plan, and emotional support for the onions."; out = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"; os.makedirs(out, exist_ok=True); path = os.path.join(out, "entry.txt")
+open(path, "w", encoding="utf-8").write(LINE); assert open(path, "rb").read().decode("utf-8") == LINE and 1 <= len(LINE) <= 140 and LINE.strip() and "\n" not in LINE; print(f"PASS {len(LINE)} chars {path}") if "--verify" in sys.argv else print(LINE)

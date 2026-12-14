@@ -28,6 +28,24 @@ and simple — then escalates in threes: the practical grocery list, the
 over-prepared backup plan, and finally the absurdly tender emotional support
 for the onions, which lands the punch in the last few words.
 
+## How the entry guards itself
+
+`main.py` treats the joke as data worth protecting. Before anything is
+written, the line is validated against the gate: present, non-blank,
+single-line, unpadded, and inside the character ceiling. The write
+itself is binary, so no platform newline translation can sneak an extra
+byte into the file. In `--verify` mode the stored file is read back and
+audited twice over -- once for the gate rules, and once for the comic
+shape: the grocery list, the backup plan, and the emotional support
+must arrive in that order, the semicolon and commas must pace the
+escalation, and the onions must have the final word. A SHA-256
+fingerprint of the stored bytes is compared against the intended line,
+so a silent encoding drift would fail loudly instead of scoring badly.
+
+None of this machinery changes the entry: the file still holds exactly
+the one line above, 116 bytes, no trailing newline, identical on every
+run.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
